@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Good Friction: Voxy, an agentic documentation harness</title>
+<meta name="description" content="An essay by Tan Rui Heng on designing Voxy, an agentic documentation harness in VS Code.">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#22252a;--soft:#62676f;--line:#dcd9d1;--link:#1f5f8b}
+@media (prefers-color-scheme:dark){:root{--bg:#17191c;--ink:#e6e4df;--soft:#a2a6ad;--line:#34383e;--link:#8cc0e6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.65 Georgia,"Times New Roman",serif}
+main{max-width:42rem;margin:0 auto;padding:4rem 1.25rem 5rem}
+h1{font-size:clamp(2.2rem,7vw,3.1rem);line-height:1.1;margin:0 0 .5rem;font-weight:normal}
+.sub{font-size:1.25rem;line-height:1.4;margin:0 0 .75rem}
+.by,.note,.filmlink{font-family:system-ui,"Segoe UI",sans-serif;color:var(--soft);font-size:.9375rem;line-height:1.55}
+.by{margin:0 0 2rem}
+.note{border-top:1px solid var(--line);padding-top:1.25rem;margin:0 0 1.5rem}
+.film{aspect-ratio:16/9;background:#000}
+.film iframe{width:100%;height:100%;border:0;display:block}
+.filmlink{margin:.6rem 0 2.5rem}
+p{margin:0 0 1.35rem}
+ul{margin:0 0 1.5rem;padding-left:1.3rem}
+li{margin-bottom:.5rem}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Good Friction</h1>
+<p class="sub">Voxy, an agentic documentation harness</p>
+<p class="by">Tan Rui Heng</p>
+<p class="note">The demo below was produced and edited by GPT 6.3 Astra, and directed by me. The guide it depicts is synthetic/fictional, but the software and edits are real. The essay is fully my own words.</p>
+<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/At0x96FoR5k" title="Voxy product demo" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="filmlink"><a href="https://youtu.be/At0x96FoR5k">Watch on YouTube</a></p>
+<p>Voxy is an agentic documentation harness in VS Code meant to empower technical authors. It was born from a key frustration I’ve held with agentic technical writing for the best part of a year, which is that current tools don’t adequately gate their output on the author’s judgement.</p>
+<p>A technical document is often an artifact of lots of little resolved (and unresolved) tensions. Take for instance a user guide for a phone application. A product manager might tell you X. A developer might tell you X, <em>but sometimes Y</em>. A tester might tell you <em>X, but definitely don’t do Z and we’ll fix it next release</em>. What are you supposed to say to a user who may not need to know any of these things? What about a user who <em>must</em> know these things?</p>
+<p>Tech writers are strange bedfellows with AI: since the currency of frontier LLMs is language, surely it’s natural for us to put them in the seat of the writer? Certainly, today’s harnesses are built with <em>output</em> in mind. I can fire up Claude Code right now, tell Opus to <em>write me a spec</em> and I’ll have a set of docs sitting in my directory in five minutes or less. Anthropic engineer Addy Osmani talks about AI-enabled “cognitive surrender” in this <a href="https://x.com/addyosmani/status/2117512471930167377">excellent article.</a> Agent output can be dense, and over the course of a working day, multiplied over many turns, it’s easy to be overwhelmed. Who hasn’t skimmed a long, <em>long</em> response and just typed “ok, just do it”?</p>
+<p>This is a problem in a field where somebody <em>has</em> to be responsible for the output. The currency of a technical writer is <em>not</em> language, but being able to judge the best possible path through this informational swamp. Cognitive surrender in technical writing can be disastrous for the fate of the document. <strong>Voxy is my attempt to make that journey easier, by making sure agentic writing is still gated on author judgement</strong>. Here are some of the principles that underlie my harness design:</p>
+<p><strong>Point anywhere, look for anything.</strong> I integrated a viewer for both ends of the documentation process:</p>
+<ul>
+<li>On the one hand, a doc viewer as it <em>actually</em> appears to readers (in DITA, we can configure one paragraph to display two versions for two audiences).</li>
+<li>On the other, a viewer for the actual sources of truth (JIRA tickets, Word doc specs, etc) we need to cross-refer against said content.</li>
+<li>Content links to sources of truth and vice versa. In the composer, authors can link to them at any time.</li>
+</ul>
+<p><strong>No change escapes the author’s eye.</strong> Each change is offered to the author for sign-off, rejection, or editing. Boris Cherny once controversially quipped that “coding is largely solved”. In our case, <em>writing</em> is largely solved, in the sense that agents can generate technical copy that’s 80% complete. The final 20% is the crucial part of deciding <em>what and where</em> it goes – that part should remain as a sign-off.</p>
+<p><strong>Decisions outlive the session.</strong> I realised that a single chat session was not the best record of work, especially for a field that demands provenance, sometimes over a long period of time. Threads are a common primitive on coding harnesses (including <a href="https://github.com/pingdotgg/t3code">T3 Code</a>, from which I initially forked the UI and which I will credit here), and I reimagined the thread for my own use case here – a thread is a unit of doc work, logging the decisions made in one or more sessions, and generally corresponding to one logical change request/git commit.</p>
+<p>There’s a lot to be said about the ‘flow state’ that Voxy can put me in very easily: giving my doc work a unified, agent-enhanced control surface has greatly reduced the <em>negative</em> friction that goes into what I do (say, finding and opening files) while maintaining <em>positive</em> friction (the tough judgement calls on what <em>should</em> go into a doc, which is what I love). It means that beyond everything, I get to keep what I do <em>fun</em>.</p>
+</main>
+</body>
+</html>
